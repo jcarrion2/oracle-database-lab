@@ -90,11 +90,22 @@ Evidencia: 20261208T105330Z_C14_observar.txt.
 
 ## Parte F · C17 · INC-604 con AWR, ASH y ADDM
 1. SLI y SLO; p95 antes y después; instantáneas AWR que usaste.
+El SLI que utilizamos fue la latencia p95 de las búsquedas y el SLO era mantenerla por debajo de 20 ms. Antes de corregir el problema tenía una latencia de 417,7 ms y después bajó a 0,57 ms, cumpliendo el objetivo. Para analizar el problema inicial utilicé las instantáneas AWR 19 y 20.
+Evidencias: 20261208T110138Z_C17_entender.txt y 20261208T110501Z_C17_validar.txt.
 2. ¿Qué dijeron ASH, AWR y ADDM, y qué no podían decirte? ¿Cuál fue el ÚNICO cambio?
+ASH me permitió ver dónde se consumía la CPU y en qué esperaban las sesiones. AWR me mostró las consultas que más recursos consumían y ADDM me indicó los problemas de rendimiento y posibles recomendaciones. Sin embargo, para conocer la causa exacta tuve que revisar el plan de ejecución. El único cambio fue utilizar VARCHAR2 en lugar de NUMBER para el código postal.
+Evidencia: 20261208T110144Z_C17_diagnosticar.txt.
 
 ## Parte F · C18 · SQL Plan Management
 1. PLAN_HASH_VALUE y lecturas del lunes, del martes y con la línea base.
+Lunes: plan 1767728868 y 195 lecturas por ejecución.
+Martes: plan 2571571058 y 5.227 lecturas por ejecución.
+Con SPM: plan 1767728868 y 189 lecturas por ejecución.
+Al utilizar SPM recuperé el plan que funcionaba bien sin necesidad de modificar las estadísticas.
+Evidencias: 20261208T110908Z_C18_entender.txt y 20261208T111024Z_C18_validar.txt.
 2. ¿Qué hizo la evolución con el plan nuevo y por qué? ¿Qué queda pendiente para que no vuelva a pasar?
+Oracle comparó el nuevo plan con el que ya funcionaba correctamente y decidió no aceptarlo porque ofrecía un peor rendimiento. Para evitar que vuelva a ocurrir, todavía habría que corregir las preferencias de recogida de estadísticas para conservar un histograma adecuado en la columna ESTADO.
+Evidencia: 20261208T111026Z_C18_observar.txt.
 
 ## Parte G · Incidente 1 · INC-6NN
 - **Síntoma (con números):**
