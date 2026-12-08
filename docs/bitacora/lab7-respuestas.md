@@ -49,11 +49,19 @@ Evidencia: 20261208T102957Z_C04_observar.txt.
 
 ## Parte D · C07 · EXPLAIN PLAN frente al plan real
 1. Copia el predicado que delata el problema en el plan real y explica de dónde sale.
+El predicado que muestra el problema es filter(TO_NUMBER("CODIGO_POSTAL")=:B1). La aplicación enviaba el código postal como un número cuando estaba almacenado como texto. Esto hacía que Oracle tuviera que convertir los datos y no pudiera utilizar el índice.
+Evidencia: 20261208T103625Z_C07_diagnosticar.txt.
 2. Lecturas y p95 de V1 y V2. ¿Por qué EXPLAIN PLAN no lo vio?
+Antes de corregir el problema tenía 5.268 lecturas por búsqueda y un p95 de 121,7 ms. Después de corregirlo, las lecturas bajaron a 95 y el p95 a 1,7 ms. EXPLAIN PLAN no detectó el problema porque no ejecuta realmente la consulta y no conoce el tipo de dato que envía la aplicación.
+Evidencia: 20261208T103748Z_C07_validar.txt.
 
 ## Parte D · C08 · E-Rows frente a A-Rows
 1. Estimación y filas reales antes y después del grupo de columnas. ¿En qué línea del plan se separan por primera vez?
+Antes de crear las estadísticas extendidas, Oracle estimaba 3 clientes cuando realmente había 56. Después, la estimación pasó a 50 clientes, acercándose bastante al resultado real. La primera diferencia importante aparece en la línea 3 del plan de ejecución.
+Evidencias: 20261208T103918Z_C08_diagnosticar.txt y 20261208T104011Z_C08_solucionar.txt.
 2. ¿Por qué el optimizador multiplicaba mal las dos selectividades?
+El problema era que Oracle trataba la ciudad y la comunidad como dos datos independientes, cuando realmente están relacionados, ya que cada ciudad pertenece a una única comunidad. Al crear las estadísticas extendidas conseguimos que Oracle tenga en cuenta esa relación y haga una estimación más acertada.
+Evidencias: 20261208T103917Z_C08_entender.txt y 20261208T104015Z_C08_observar.txt.
 
 ## Parte E · C12 · Estadísticas obsoletas
 1. Filas según las estadísticas y reales; método de unión y lecturas antes y después.
