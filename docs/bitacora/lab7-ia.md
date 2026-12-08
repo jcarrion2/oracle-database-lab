@@ -23,8 +23,17 @@ CÓMO SE RELLENA (léelo y borra este comentario si quieres; el script de evalua
 ## Entrada 1
 - **Herramienta:** ChatGPT 
 - **Prompt (literal, copiado tal cual):** Chat aqui estan los documentos de la nueva tarea de Admin de Base de datos vamos a ver como se hace
-- **Código recibido (el fragmento, o la ruta del archivo donde está):** No aplica para la consulta inicial
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** No aplica 
 - **Dónde lo usé (parte, script o pregunta):** Parte A, revisión inicial del material
 - **Propósito (para qué lo necesitaba):** Revisar el material del profesor y organizar la práctica
 - **Qué hace (con mis palabras; línea a línea si es SQL corto):** Ayudarme a identificar los apartados obligatorios y el orden de trabajo.
 - **Evidencia de ejecución (archivo de docs/bitacora/lab7/evidencia con mi cabecera):** No aplica para la consulta inicial
+
+## Entrada 2
+- **Herramienta:** ChatGPT
+- **Prompt (literal, copiado tal cual):** Ayudame con las respuestas para entender que hemos hecho
+- **Código recibido:** No aplica
+- **Dónde lo usé:** Parte D, preguntas de C07 y C08
+- **Propósito:** Entender los resultados obtenidos y la explicación de los problemas
+- **Qué hace:** Me ayuda a entender los resultados de los casos C07 y C08 y a explicar de una forma más sencilla los problemas encontrados y las soluciones aplicadas
+- **Evidencia de ejecución:** No aplica
