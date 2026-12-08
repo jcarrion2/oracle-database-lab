@@ -11,8 +11,20 @@ CÓMO SE RELLENA
 
 ## Parte B · C01 · Más sesiones no es más rendimiento
 1. ¿Cuántas llamadas por segundo y qué p95 tuviste con 1, 2 y 8 sesiones? ¿Qué número de sesiones recomiendas y por qué?
+1 sesión: 1,8 llamadas/s y 713,8 ms de p95.
+2 sesiones: 4,1 llamadas/s y 580 ms de p95.
+8 sesiones: 2,6 llamadas/s y 3.764,4 ms de p95.
+La mejor opción son 2 sesiones, porque se consigue atender más llamadas por segundo y reducir el tiempo de respuesta.
+Evidencias: 20261204T183508Z_C01_entender.txt y 20261204T183751Z_C01_validar.txt.
 2. ¿Qué evento domina con 8 sesiones y qué significa en Oracle Free?
+El evento dominante es resmgr:cpu quantum, con un 75,5 % de las muestras. Oracle Free dispone de 2 CPU en nuestro entorno, por lo que las sesiones tienen que esperar su turno para poder ejecutarse.
+Evidencia: 20261204T183513Z_C01_diagnosticar.txt.
 3. Comprueba la ley de Little (N = X · R) con tus tres medidas.
+1 sesión: 1,8 × 0,4989 = 0,90.
+2 sesiones: 4,1 × 0,4659 = 1,91.
+8 sesiones: 2,6 × 2,8627 = 7,44.
+Los resultados se aproximan al número de sesiones de cada prueba, lo que permite comprobar la ley de Little.
+Evidencia: 20261204T183755Z_C01_observar.txt.
 
 ## Parte C · C03 · Literales y análisis completos
 1. Análisis completos y tiempo con literales, con variables de enlace y con CURSOR_SHARING = FORCE (tus cifras).
