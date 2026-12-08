@@ -1,0 +1,12 @@
+== EVIDENCIA alumno=E016 hora=2026-12-08T11:36:03Z origen=t6/top
+== EVIDENCIA contenedor=d3d7ea2d28a4 dbid=1509902213 arranque=2026-12-08T10:23:46 scn=7445476
+== Top 5 sentencias por gets (filtro: UPPER) ==
+
+SQL_ID         PLAN_HASH       EJEC SEG_TOTAL    MS_EJEC  GETS_EJEC FILAS_EJEC TEXTO
+------------- ---------- ---------- --------- ---------- ---------- ---------- ------------------------------------------
+bkxmbn0sttapy 3573292831          5       0.2       30.0       1538          1 SELECT /*+ GATHER_PLAN_STATISTICS */ /* t6
+bk8r3n96mg6ub 3409889715          1       0.2      191.5       1560         10 SELECT column_name, num_distinct, ROUND(10
+56u1x8u083t7j 1977142670          1       0.7      665.5        640          3 SELECT i.index_name, (SELECT LISTAGG(colum
+dc9bfysvk43hn  381621239          1       0.0       25.9        261          1 SELECT u.name AS index_name, u.total_acces
+d66gpkgx1r4p1 2305135150          1       0.0       20.8         80          0 WITH c AS (SELECT index_name, LISTAGG(colu
+-- Siguiente paso: «t6 plan SQL_ID» para ver el plan real de la que más pesa.

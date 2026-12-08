@@ -107,30 +107,37 @@ Evidencias: 20261208T110908Z_C18_entender.txt y 20261208T111024Z_C18_validar.txt
 Oracle comparó el nuevo plan con el que ya funcionaba correctamente y decidió no aceptarlo porque ofrecía un peor rendimiento. Para evitar que vuelva a ocurrir, todavía habría que corregir las preferencias de recogida de estadísticas para conservar un histograma adecuado en la columna ESTADO.
 Evidencia: 20261208T111026Z_C18_observar.txt.
 
-## Parte G · Incidente 1 · INC-6NN
-- **Síntoma (con números):**
-- **Playbook y pasos seguidos (herramientas y vistas):**
-- **Causa raíz:**
-- **Arreglo aplicado (órdenes exactas) y por qué ese:**
-- **Verificación (archivo de evidencia con todo OK):**
-- **Prevención (qué evitaría que se repita):**
+## Parte G · Incidente 1 · INC-606
+- **Síntoma (con números):** Síntoma: 5.309 lecturas por búsqueda de código postal, frente a las 104 anteriores.
+- **Playbook y pasos seguidos (herramientas y vistas):** Playbook y pasos seguidos: PB-2 y RB-3. Comandos t6 top 5 gets t6_cp, t6 indices PEDIDO y t6 plan 53mx77snb43uw. Comprobación del estado del índice y del plan real.
+- **Causa raíz:** Causa raíz: índice IX_T6_PED_CP en estado UNUSABLE.
+- **Arreglo aplicado (órdenes exactas) y por qué ese:** Arreglo aplicado: ALTER INDEX T6.IX_T6_PED_CP REBUILD ONLINE;. Reconstruir únicamente el índice afectado, sin cambiar la aplicación.
+- **Verificación (archivo de evidencia con todo OK):** Verificación: cuatro OK y 95 lecturas por búsqueda. Archivo 20261208T112311Z_INC-606_verificar.txt.
+- **Prevención (qué evitaría que se repita):** Prevención: revisar el estado de los índices después de cada mantenimiento.
 
-## Parte G · Incidente 2 · INC-6NN
-- **Síntoma (con números):**
-- **Playbook y pasos seguidos (herramientas y vistas):**
-- **Causa raíz:**
-- **Arreglo aplicado (órdenes exactas) y por qué ese:**
-- **Verificación (archivo de evidencia con todo OK):**
-- **Prevención (qué evitaría que se repita):**
+## Parte G · Incidente 2 · INC-609
+- **Síntoma (con números):** Síntoma: memoria de ordenación limitada a 96 KB y una ejecución con varias pasadas por TEMP.
+- **Playbook y pasos seguidos (herramientas y vistas):** Playbook y pasos seguidos: PB-4. Comandos t6 memoria, t6 sesiones y consulta del contenido del disparador mediante DBA_TRIGGERS.
+- **Causa raíz:** Causa raíz: el disparador TRG_SESION_APLICACION obligaba a utilizar memoria MANUAL.
+- **Arreglo aplicado (órdenes exactas) y por qué ese:** Arreglo aplicado: ALTER TRIGGER T6.TRG_SESION_APLICACION DISABLE;. Desactivar el disparador para recuperar la gestión automática de memoria sin aumentar la PGA.
+- **Verificación (archivo de evidencia con todo OK):** Verificación: cuatro OK, política AUTO y cero pasadas por TEMP. Archivo 20261208T113221Z_INC-609_verificar.txt.
+- **Prevención (qué evitaría que se repita):** Prevención: revisar los disparadores antiguos y comprobar la configuración de memoria al abrir nuevas sesiones.
 
-## Parte G · Incidente 3 · INC-6NN
-- **Síntoma (con números):**
-- **Playbook y pasos seguidos (herramientas y vistas):**
-- **Causa raíz:**
-- **Arreglo aplicado (órdenes exactas) y por qué ese:**
-- **Verificación (archivo de evidencia con todo OK):**
-- **Prevención (qué evitaría que se repita):**
+## Parte G · Incidente 3 · INC-612
+- **Síntoma (con números):** Síntoma: 1.426 lecturas por búsqueda de correo electrónico.
+- **Playbook y pasos seguidos (herramientas y vistas):** Playbook y pasos seguidos: PB-5 y RB-3. Comandos t6 top 5 cpu, t6 indices CLIENTE, t6 top 5 gets "UPPER" y t6 plan bkxmbn0sttapy.
+- **Causa raíz:** Causa raíz: faltaba el índice basado en la función UPPER(EMAIL), provocando un recorrido completo de la tabla.
+- **Arreglo aplicado (órdenes exactas) y por qué ese:** CREATE INDEX T6.IX_T6_CLI_EMAIL_UPPER
+ON T6.CLIENTE (UPPER(EMAIL))
+INVISIBLE ONLINE TABLESPACE TBS_T6;
+ALTER INDEX T6.IX_T6_CLI_EMAIL_UPPER VISIBLE;
+Crear el índice necesario sin eliminar los existentes. La primera verificación falló porque todavía estaba invisible; al hacerlo visible se solucionó el problema.
+- **Verificación (archivo de evidencia con todo OK):** Verificación: cuatro OK y 41 lecturas por búsqueda. Archivo 20261208T114343Z_INC-612_verificar.txt.
+- **Prevención (qué evitaría que se repita):** Prevención: antes de eliminar un índice, hacerlo invisible y comprobar durante varias semanas su utilización mediante DBA_INDEX_USAGE.
 
 ## Parte H · Reflexión
 1. De todo el laboratorio, ¿qué cambio dio más mejora por menos riesgo? Justifícalo con tus números.
+El cambio del caso C17 me parece el más interesante porque, simplemente corrigiendo el tipo de dato del código postal, la latencia pasó de 417,7 ms a 0,57 ms y las búsquedas aumentaron de 2.357 a 32.969. Me ha parecido una mejora bastante grande teniendo en cuenta que no fue necesario crear nuevos índices ni modificar la configuración de Oracle.
+Evidencia: 20261208T110501Z_C17_validar.txt.
 2. Un caso no evaluable (sin ★) que hayas hecho y qué aprendiste de él (opcional, cuenta para la certificación).
+No he realizado ningún caso adicional, ya que me he centrado en completar los diez casos obligatorios y resolver los tres incidentes personalizados.
