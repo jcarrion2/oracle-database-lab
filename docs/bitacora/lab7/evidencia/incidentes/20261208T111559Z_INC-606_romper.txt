@@ -1,0 +1,7 @@
+== EVIDENCIA alumno=E016 hora=2026-12-08T11:16:00Z origen=t6/INC-606_romper
+== EVIDENCIA contenedor=d3d7ea2d28a4 dbid=1509902213 arranque=2026-12-08T10:23:46 scn=7442268
+== INC-606 · romper · alumno E016 · semilla 16
+
+Session altered.
+
+Roto: la búsqueda por código postal (versión V2, la buena) ya no va como ayer.

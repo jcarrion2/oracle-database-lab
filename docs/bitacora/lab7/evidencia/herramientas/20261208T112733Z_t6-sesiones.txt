@@ -1,0 +1,12 @@
+== EVIDENCIA alumno=E016 hora=2026-12-08T11:27:33Z origen=t6/sesiones
+== EVIDENCIA contenedor=d3d7ea2d28a4 dbid=1509902213 arranque=2026-12-08T10:23:46 scn=7444815
+
+       SID    SERIAL# USERNAME           MODULE         ACTION         SQL_ID        STATUS
+---------- ---------- ------------------ -------------- -------------- ------------- ----------
+BLOQUEADA                                   EVENTO                         SEG_EN_LLAMADA
+------------------------------------------- ------------------------------ --------------
+       202      35657 SYS                sqlplus@d3d7ea                              INACTIVE
+                                         2d28a4 (TNS V1
+                                         -V3)
+-                                           SQL*Net message from client               299
+
