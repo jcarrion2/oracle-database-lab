@@ -65,15 +65,28 @@ Evidencias: 20261208T103917Z_C08_entender.txt y 20261208T104015Z_C08_observar.tx
 
 ## Parte E · C12 · Estadísticas obsoletas
 1. Filas según las estadísticas y reales; método de unión y lecturas antes y después.
+Antes de actualizar las estadísticas, Oracle pensaba que había 100 filas cuando realmente había 200.100. Utilizaba NESTED LOOPS y realizaba 211.376 lecturas. Después de actualizar las estadísticas, pasó a utilizar HASH JOIN y las lecturas bajaron a 5.923.
+Evidencia: 20261208T104733Z_C12_validar.txt.
 2. ¿Por qué la tarea automática no lo habría arreglado a tiempo? ¿Quién debe recoger y cuándo?
+La tarea automática no habría solucionado el problema a tiempo porque se ejecuta durante las ventanas de mantenimiento. Lo correcto es que el propio proceso que carga los datos actualice las estadísticas cuando termine, para que Oracle tenga información actualizada desde ese momento.
+Evidencia: 20261208T104735Z_C12_observar.txt.
 
 ## Parte E · C13 · El ciclo de estadísticas con red
 1. Describe el ciclo que seguiste (pendientes, probar, publicar, restaurar, bloquear) con la vista que comprueba cada paso.
+Primero recogí las estadísticas como pendientes y comprobé que aparecían en DBA_TAB_PENDING_STATS. Después las probé únicamente en mi sesión y vi que la estimación pasaba de 250.000 a 185.277 filas, coincidiendo con el valor real.
+Una vez comprobado, las publiqué y revisé DBA_TAB_STATISTICS. Después consulté el historial en DBA_TAB_STATS_HISTORY, restauré las estadísticas anteriores y comprobé en DBA_TAB_COL_STATISTICS que el histograma volvía a ser NONE. Por último, bloqueé las estadísticas y comprobé que STATTYPE_LOCKED mostraba ALL.
+Evidencias: 20261208T105019Z_C13_solucionar.txt y 20261208T105031Z_C13_observar.txt.
 2. ¿Qué error obtuviste al recoger sobre estadísticas bloqueadas y cómo se recoge si de verdad hace falta?
+El error que obtuve fue ORA-20005, porque las estadísticas estaban bloqueadas. Si realmente necesito actualizarlas, puedo utilizar force => TRUE al recogerlas, aunque debe hacerse de forma consciente.
+Evidencia: 20261208T105031Z_C13_observar.txt.
 
 ## Parte E · C14 · El índice invisible
 1. Lecturas por apertura del panel antes y después. ¿Cómo probaste el índice sin que lo viera nadie más?
+Antes de crear el índice tenía 5.263 lecturas por apertura del panel y después bajaron a 118. Para probarlo sin afectar a los demás usuarios, lo creé como invisible y activé optimizer_use_invisible_indexes = TRUE únicamente en mi sesión. Cuando comprobé que funcionaba correctamente, lo hice visible.
+Evidencias: 20261208T105323Z_C14_solucionar.txt y 20261208T105325Z_C14_validar.txt.
 2. Redo con el índice INVISIBLE y VISIBLE: ¿qué demuestra?
+Sin mantener el índice se generaron 9.008 KB de redo. Tanto con el índice invisible como con el visible se generaron 10.403 KB. Esto demuestra que, aunque un índice sea invisible para el optimizador, Oracle sigue manteniéndolo cuando se modifican los datos.
+Evidencia: 20261208T105330Z_C14_observar.txt.
 
 ## Parte F · C17 · INC-604 con AWR, ASH y ADDM
 1. SLI y SLO; p95 antes y después; instantáneas AWR que usaste.
