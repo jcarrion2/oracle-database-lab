@@ -28,11 +28,24 @@ Evidencia: 20261204T183755Z_C01_observar.txt.
 
 ## Parte C · C03 · Literales y análisis completos
 1. Análisis completos y tiempo con literales, con variables de enlace y con CURSOR_SHARING = FORCE (tus cifras).
+Literales: 5.050 hard parses y 7.350 ms.
+BIND: 28 hard parses y 310 ms.
+FORCE: 28 hard parses y 380 ms.
+Evidencia: 20261208T102653Z_C03_observar.txt (comprueba el nombre exacto, porque tu salida quedó cortada).
 2. ¿Por qué FORCE es un puente y no la solución? ¿Qué ve el DBA en V$SQL que lo delata (FORCE_MATCHING_SIGNATURE)?
+FORCE no corrige el código de la aplicación y puede afectar a las estimaciones del optimizador. En V$SQL aparecen 1.027 SQL_ID distintos con la misma FORCE_MATCHING_SIGNATURE.
+Evidencia: 20261208T102547Z_C03_diagnosticar.txt.
 
 ## Parte C · C04 · El informe que se desborda a TEMP
 1. Bloques de TEMP, tipo de pasada y tiempo del informe antes y después. ¿Qué hacía el disparador de logon?
+EGADO: 5.456 bloques, ONE PASS y 4.810 ms.
+AUTO_COMPLETO: 0 bloques, OPTIMAL y 1.210 ms.
+AUTO_TOP100: 0 bloques, OPTIMAL y 130 ms.
+El disparador imponía la política MANUAL y limitaba la memoria de ordenación a 1 MB.
+Evidencias: 20261208T102818Z_C04_diagnosticar.txt y 20261208T102957Z_C04_observar.txt.
 2. ¿Por qué el TOP 100 cabe en memoria y el informe completo no?
+El TOP100 solo necesita mantener las 100 mejores filas durante la ordenación, mientras que el informe original debía ordenar un millón de pedidos con una memoria limitada. El informe completo también cabe en memoria después de activar la gestión automática de la PGA.
+Evidencia: 20261208T102957Z_C04_observar.txt.
 
 ## Parte D · C07 · EXPLAIN PLAN frente al plan real
 1. Copia el predicado que delata el problema en el plan real y explica de dónde sale.
