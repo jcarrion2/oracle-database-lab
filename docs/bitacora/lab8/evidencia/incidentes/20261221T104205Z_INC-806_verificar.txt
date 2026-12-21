@@ -1,0 +1,6 @@
+== EVIDENCIA alumno=E016 hora=2026-12-21T10:42:06Z origen=t8/INC-806_verificar
+== EVIDENCIA contenedor=d3d7ea2d28a4 dbid=1509902213 arranque=2026-12-21T10:33:37 scn=9479087
+== INC-806 · verificar · alumno E016 · semilla 16
+OK    Incidente INC-806 roto para E016 (semilla 16) el 2026-12-21 10:41 · cuenta 416
+   Tres ingresos de 100 sobre 1000 en la cuenta 416: saldo 1200 (debe ser 1300)
+FALLO saldo de la cuenta 416 tras tres ingresos simultáneos de 100: hay '1200', se esperaba '1300'

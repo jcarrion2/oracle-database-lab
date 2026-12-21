@@ -1,0 +1,5 @@
+== EVIDENCIA alumno=E016 hora=2026-12-21T10:41:59Z origen=t8/INC-806_romper
+== EVIDENCIA contenedor=d3d7ea2d28a4 dbid=1509902213 arranque=2026-12-21T10:33:37 scn=9479053
+== INC-806 · romper · alumno E016 · semilla 16
+Tres ingresos de 100 sobre 1000 en la cuenta 416: saldo 1200 (debe ser 1300)
+Roto: el procedimiento U8.INGRESAR está en producción y la cuenta 416 no cuadra.
