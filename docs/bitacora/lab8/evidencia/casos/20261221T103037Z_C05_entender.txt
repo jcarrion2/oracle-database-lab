@@ -1,0 +1,35 @@
+== EVIDENCIA alumno=E016 hora=2026-12-21T10:30:38Z origen=t8/C05_entender
+== EVIDENCIA contenedor=d3d7ea2d28a4 dbid=1509902213 arranque=2026-12-21T09:33:16 scn=8472885
+
+==================== C05 · entender · el informe de cierre y los lotes, a la vez ====================
+  0.7  R   | SQL> SET TIMING ON
+  0.7  R   | SQL> DECLARE CURSOR c IS SELECT id_mov, importe FROM movimiento; v NUMBER; w NUMBER; n NUMBER := 0;
+  0.7  R   |   2  BEGIN
+  0.7  R   |   3    DBMS_APPLICATION_INFO.SET_MODULE('L8-C05', 'informe cierre');
+  0.7  R   |   4    OPEN c; FETCH c INTO v, w; n := 1; DBMS_SESSION.SLEEP(20);
+  0.7  R   |   5    LOOP FETCH c INTO v, w; EXIT WHEN c%NOTFOUND; n := n + 1; END LOOP; CLOSE c;
+  0.7  R   |   6    DBMS_OUTPUT.PUT_LINE('INFORME OK: ' || n || ' filas leídas');
+  0.7  R   |   7  EXCEPTION WHEN OTHERS THEN DBMS_OUTPUT.PUT_LINE('INFORME FALLIDO tras ' || n || ' filas'); RAISE;
+  0.7  R   |   8  END;
+  0.7  R   |   9  /
+  3.1  W   | SQL> SET TIMING ON
+  3.1  W   | SQL> BEGIN
+  3.1  W   |   2    DBMS_APPLICATION_INFO.SET_MODULE('L8-C05', 'lotes');
+  3.1  W   |   3    FOR i IN 0 .. 199 LOOP
+  3.1  W   |   4      UPDATE movimiento SET relleno = REVERSE(relleno) WHERE id_mov BETWEEN i * 1000 + 1 AND (i + 1) * 1000;
+  3.1  W   |   5      COMMIT;
+  3.1  W   |   6    END LOOP;
+  3.1  W   |   7  END;
+  3.1  W   |   8  /
+  6.1  W   | PL/SQL procedure successfully completed.
+  6.1  W   | Elapsed: 00:00:03.02
+ 21.0  R   | INFORME FALLIDO tras 1 filas
+ 21.0  R   | DECLARE CURSOR c IS SELECT id_mov, importe FROM movimiento; v NUMBER; w NUMBER; n NUMBER := 0;
+ 21.0  R   | *
+ 21.0  R   | ERROR at line 1:
+ 21.0  R   | ORA-01555: snapshot too old: rollback segment number 15 with name "_SYSSMU15_2311143418$" too small
+ 21.0  R   | ORA-06512: at line 7
+ 21.0  R   | ORA-06512: at line 5
+ 21.0  R   | Help: https://docs.oracle.com/error-help/db/ora-01555/
+ 21.0  R   | Elapsed: 00:00:20.26
+ 21.0       -- El informe lee una foto CONSISTENTE (el SCN de apertura del cursor); para reconstruirla necesita el undo de los lotes
